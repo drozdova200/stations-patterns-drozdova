@@ -27,4 +27,15 @@ class ReportPrinterTest {
     void unknownFormat() {
         assertThrows(IllegalArgumentException.class, () -> new ReportPrinter().print(stations, "pdf"));
     }
+
+    // Новый тест для варианта 3 (проверка формата json)
+    @Test
+    void jsonFormatContainsFields() {
+        Station station = new Station("Речица", StationType.FREIGHT, 8);
+        ReportPrinter printer = new ReportPrinter();
+        String result = printer.print(List.of(station), "json");
+        assertTrue(result.contains("\"name\":\"Речица\""));
+        assertTrue(result.contains("\"type\":\"FREIGHT\""));
+        assertTrue(result.contains("\"tracks\":8"));
+    }
 }
